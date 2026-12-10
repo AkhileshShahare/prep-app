@@ -4,6 +4,16 @@ import { mergeEvents, shardKey } from './events.js';
 
 const API = 'https://api.github.com';
 
+export class SyncError extends Error {
+  constructor(kind, message) { super(message); this.kind = kind; }
+}
+
+async function httpError(res) {
+  let detail = '';
+  try { detail = (await res.json()).message || ''; } catch { /* no body */ }
+  return new SyncError('http', `GitHub returned ${res.status}${detail ? ': ' + detail : ''}`);
+}
+
 function b64encode(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -17,27 +27,29 @@ function b64decode(b64) {
 }
 
 async function gh(cfg, path, opts = {}) {
-  const res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/${path}`, {
-    ...opts,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${cfg.token}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(opts.headers || {}),
-    },
-  });
-  return res;
+  const url = `${API}/repos/${cfg.owner}/${cfg.repo}${path ? '/' + path : ''}`;
+  try {
+    return await fetch(url, {
+      ...opts,
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${cfg.token}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(opts.headers || {}),
+      },
+    });
+  } catch (e) {
+    throw new SyncError('network', 'Could not reach api.github.com (' + (e.message || 'network error') + '). A work network, proxy or browser extension may be blocking it. Open the browser console for details.');
+  }
 }
 
-export class SyncError extends Error {
-  constructor(kind, message) { super(message); this.kind = kind; }
-}
+
 
 async function readShard(cfg, month) {
   const res = await gh(cfg, `contents/events/${month}.json`);
   if (res.status === 404) return { events: [], sha: null };
   if (res.status === 401 || res.status === 403) throw new SyncError('auth', 'Token rejected or expired. Create a new token in Settings.');
-  if (!res.ok) throw new SyncError('http', `GitHub returned ${res.status}`);
+  if (!res.ok) throw await httpError(res);
   const j = await res.json();
   return { events: JSON.parse(b64decode(j.content)), sha: j.sha };
 }
@@ -48,7 +60,7 @@ async function writeShard(cfg, month, events, sha) {
   const res = await gh(cfg, `contents/events/${month}.json`, { method: 'PUT', body: JSON.stringify(body) });
   if (res.status === 409 || res.status === 422) return { conflict: true };
   if (res.status === 401 || res.status === 403) throw new SyncError('auth', 'Token rejected or expired. Create a new token in Settings.');
-  if (!res.ok) throw new SyncError('http', `GitHub returned ${res.status}`);
+  if (!res.ok) throw await httpError(res);
   return { conflict: false };
 }
 
@@ -56,7 +68,7 @@ async function listMonths(cfg) {
   const res = await gh(cfg, 'contents/events');
   if (res.status === 404) return [];
   if (res.status === 401 || res.status === 403) throw new SyncError('auth', 'Token rejected or expired. Create a new token in Settings.');
-  if (!res.ok) throw new SyncError('http', `GitHub returned ${res.status}`);
+  if (!res.ok) throw await httpError(res);
   const j = await res.json();
   return j.filter((f) => /^\d{4}-\d{2}\.json$/.test(f.name)).map((f) => f.name.slice(0, 7));
 }
@@ -101,7 +113,7 @@ export async function testConnection(cfg) {
   const res = await gh(cfg, '');
   if (res.status === 401 || res.status === 403) throw new SyncError('auth', 'Token rejected.');
   if (res.status === 404) throw new SyncError('notfound', 'Repo not found. Check the owner and repo name and the token scope.');
-  if (!res.ok) throw new SyncError('http', `GitHub returned ${res.status}`);
+  if (!res.ok) throw await httpError(res);
   const j = await res.json();
   if (!j.private) throw new SyncError('public', 'This repo is public. Use a private repo for your data.');
   return true;

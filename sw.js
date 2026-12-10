@@ -1,6 +1,6 @@
 // Versioned offline cache. A new version is installed in the background and only
 // activates when the user taps "Update" in the app (no silent skipWaiting).
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'prep-' + VERSION;
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
