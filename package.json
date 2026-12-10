@@ -1,0 +1,9 @@
+{
+  "name": "prep-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/core.test.js test/content.test.js test/sw.test.js"
+  }
+}

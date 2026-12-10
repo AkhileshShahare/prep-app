@@ -1,0 +1,868 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "c-duplicate-integer",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-duplicate-integer",
+   "title": "Contains Duplicate",
+   "topic": "Arrays & Hashing",
+   "order": 0,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/duplicate-integer/question?list=neetcode150",
+   "brute": "Compare every pair: O(n^2).",
+   "key": "Hash set of seen values; return true at the first repeat.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Hash set",
+    "Stop at the first repeat",
+    "Alternative: sort first, O(n log n) time but O(1) extra space"
+   ]
+  },
+  {
+   "id": "c-is-anagram",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-is-anagram",
+   "title": "Valid Anagram",
+   "topic": "Arrays & Hashing",
+   "order": 1,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/is-anagram/question?list=neetcode150",
+   "brute": "Sort both strings and compare: O(n log n).",
+   "key": "Count characters (26-array or map) and compare the counts.",
+   "complexity": "O(n) time, O(1) space for 26 letters",
+   "points": [
+    "Character counts",
+    "Different lengths means false",
+    "Unicode input needs a map"
+   ]
+  },
+  {
+   "id": "c-two-integer-sum",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-two-integer-sum",
+   "title": "Two Sum",
+   "topic": "Arrays & Hashing",
+   "order": 2,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/two-integer-sum/question?list=neetcode150",
+   "brute": "Check every pair: O(n^2).",
+   "key": "Map of value to index; for each x look up target - x in one pass.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Map value to index",
+    "Look up the complement before inserting x",
+    "If sorted, two pointers gives O(1) space"
+   ]
+  },
+  {
+   "id": "c-anagram-groups",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-anagram-groups",
+   "title": "Group Anagrams",
+   "topic": "Arrays & Hashing",
+   "order": 3,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/anagram-groups/question?list=neetcode150",
+   "brute": "Compare each word against every existing group.",
+   "key": "Canonical key per word (sorted letters or 26-count tuple); map key to list.",
+   "complexity": "O(n * k) with count key, O(n * k log k) with sorted key",
+   "points": [
+    "Canonical key",
+    "Map key to list of words",
+    "Count key avoids sorting each word"
+   ]
+  },
+  {
+   "id": "c-top-k-elements-in-list",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-top-k-elements-in-list",
+   "title": "Top K Frequent Elements",
+   "topic": "Arrays & Hashing",
+   "order": 4,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150",
+   "brute": "Count, then sort all by frequency: O(n log n).",
+   "key": "Count with a map, then bucket by frequency (or keep a min-heap of size k).",
+   "complexity": "Buckets O(n); heap O(n log k)",
+   "points": [
+    "Frequency map",
+    "Bucket index = frequency",
+    "Heap of size k is better when k is small or data streams"
+   ]
+  },
+  {
+   "id": "c-string-encode-and-decode",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-string-encode-and-decode",
+   "title": "Encode and Decode Strings",
+   "topic": "Arrays & Hashing",
+   "order": 5,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150",
+   "brute": "Join with a delimiter: breaks if the data contains the delimiter.",
+   "key": "Length-prefix every string, for example 4#abcd, then read length and slice.",
+   "complexity": "O(n) time and space",
+   "points": [
+    "Length prefix, not a plain delimiter",
+    "Decode: read number up to #, then slice that many characters",
+    "Works for any characters; same idea as message framing"
+   ]
+  },
+  {
+   "id": "c-products-of-array-discluding-self",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-products-of-array-discluding-self",
+   "title": "Product of Array Except Self",
+   "topic": "Arrays & Hashing",
+   "order": 6,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150",
+   "brute": "For each i multiply all others: O(n^2). Division fails on zeros.",
+   "key": "Prefix products left to right, then suffix products right to left into the output.",
+   "complexity": "O(n) time, O(1) extra space besides the output",
+   "points": [
+    "Prefix pass",
+    "Suffix pass with a running variable",
+    "No division, so zeros are safe"
+   ]
+  },
+  {
+   "id": "c-valid-sudoku",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-valid-sudoku",
+   "title": "Valid Sudoku",
+   "topic": "Arrays & Hashing",
+   "order": 7,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/valid-sudoku/question?list=neetcode150",
+   "brute": "Re-scan the row, column and box for every cell.",
+   "key": "Three sets of sets: rows, columns, boxes with box id (r // 3, c // 3); single pass.",
+   "complexity": "O(81) = O(1)",
+   "points": [
+    "Row, column and box sets",
+    "Box index (r // 3, c // 3)",
+    "Skip empty cells; false on first duplicate"
+   ]
+  },
+  {
+   "id": "c-longest-consecutive-sequence",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-longest-consecutive-sequence",
+   "title": "Longest Consecutive Sequence",
+   "topic": "Arrays & Hashing",
+   "order": 8,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150",
+   "brute": "Sort first: O(n log n), or scan up from every number.",
+   "key": "Put all numbers in a set; only start counting at x where x - 1 is absent.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Hash set",
+    "Start only at sequence starts (x - 1 not in set)",
+    "Each number is visited once overall"
+   ]
+  },
+  {
+   "id": "c-is-palindrome",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-is-palindrome",
+   "title": "Valid Palindrome",
+   "topic": "Two Pointers",
+   "order": 109,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/is-palindrome/question?list=neetcode150",
+   "brute": "Build a cleaned, reversed copy and compare: O(n) extra space.",
+   "key": "Two pointers from both ends, skip non-alphanumerics, compare lowercase.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Pointers from both ends",
+    "Skip non-alphanumeric characters",
+    "Compare case-insensitively"
+   ]
+  },
+  {
+   "id": "c-two-integer-sum-ii",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-two-integer-sum-ii",
+   "title": "Two Sum II Input Array Is Sorted",
+   "topic": "Two Pointers",
+   "order": 110,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150",
+   "brute": "Check pairs, or use a map with O(n) space.",
+   "key": "Left and right pointers: sum too big moves right down, too small moves left up.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Uses the sorted order",
+    "Move the pointer that fixes the sum",
+    "No extra memory"
+   ]
+  },
+  {
+   "id": "c-three-integer-sum",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-three-integer-sum",
+   "title": "3Sum",
+   "topic": "Two Pointers",
+   "order": 111,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/three-integer-sum/question?list=neetcode150",
+   "brute": "Check every triple: O(n^3).",
+   "key": "Sort, fix i, run two pointers on the rest, skip duplicates.",
+   "complexity": "O(n^2) time",
+   "points": [
+    "Sort first",
+    "Fix i then two pointers",
+    "Skip duplicates for i, left and right"
+   ]
+  },
+  {
+   "id": "c-max-water-container",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-max-water-container",
+   "title": "Container With Most Water",
+   "topic": "Two Pointers",
+   "order": 112,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/max-water-container/question?list=neetcode150",
+   "brute": "Check all pairs: O(n^2).",
+   "key": "Left and right pointers; area = min(heights) * width; always move the shorter side.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Start with widest container",
+    "Move the shorter side",
+    "Moving the taller side cannot increase the area"
+   ]
+  },
+  {
+   "id": "c-trapping-rain-water",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-trapping-rain-water",
+   "title": "Trapping Rain Water",
+   "topic": "Two Pointers",
+   "order": 113,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150",
+   "brute": "For each bar scan for the max on both sides: O(n^2).",
+   "key": "Water at i = min(maxLeft, maxRight) - height; two pointers keep running maxima and process the smaller side.",
+   "complexity": "O(n) time, O(1) space with pointers",
+   "points": [
+    "Water level is the lower of the two maxima",
+    "Two pointers with running maxima",
+    "Alternatives: prefix and suffix max arrays, or a monotonic stack"
+   ]
+  },
+  {
+   "id": "c-buy-and-sell-crypto",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-buy-and-sell-crypto",
+   "title": "Best Time to Buy And Sell Stock",
+   "topic": "Sliding Window",
+   "order": 214,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150",
+   "brute": "Try every buy and sell pair: O(n^2).",
+   "key": "Track the minimum price so far; best profit = price - min.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Running minimum",
+    "Profit at each day is price minus min",
+    "One pass"
+   ]
+  },
+  {
+   "id": "c-longest-substring-without-duplicates",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-longest-substring-without-duplicates",
+   "title": "Longest Substring Without Repeating Characters",
+   "topic": "Sliding Window",
+   "order": 215,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150",
+   "brute": "Check every substring: O(n^2) or worse.",
+   "key": "Sliding window with a map char to last index; move left past the previous occurrence.",
+   "complexity": "O(n) time",
+   "points": [
+    "Variable window",
+    "Map char to last seen index",
+    "Left only moves forward"
+   ]
+  },
+  {
+   "id": "c-longest-repeating-substring-with-replacement",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-longest-repeating-substring-with-replacement",
+   "title": "Longest Repeating Character Replacement",
+   "topic": "Sliding Window",
+   "order": 216,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150",
+   "brute": "Check every substring for validity.",
+   "key": "Window is valid while length - maxFreq <= k; expand right, shrink left when invalid.",
+   "complexity": "O(n) time, O(26) space",
+   "points": [
+    "Valid if length - maxFreq <= k",
+    "maxFreq never needs to decrease for the answer to stay correct",
+    "Track counts of letters in the window"
+   ]
+  },
+  {
+   "id": "c-permutation-string",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-permutation-string",
+   "title": "Permutation In String",
+   "topic": "Sliding Window",
+   "order": 217,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/permutation-string/question?list=neetcode150",
+   "brute": "Sort or count every substring: O(n * m).",
+   "key": "Fixed-size window of len(s1); compare counts, or keep a matches counter.",
+   "complexity": "O(n) time, O(26) space",
+   "points": [
+    "Fixed window size",
+    "Slide: add right, remove left",
+    "Compare counts or maintain a matches counter"
+   ]
+  },
+  {
+   "id": "c-minimum-window-with-characters",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-minimum-window-with-characters",
+   "title": "Minimum Window Substring",
+   "topic": "Sliding Window",
+   "order": 218,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150",
+   "brute": "Check every substring: O(n^2) or worse.",
+   "key": "Need counts and have counts; expand right until valid, then shrink left while still valid, record the smallest.",
+   "complexity": "O(n) time",
+   "points": [
+    "Need vs have counts",
+    "Expand until valid, shrink while valid",
+    "Record the best window during the shrink"
+   ]
+  },
+  {
+   "id": "c-sliding-window-maximum",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-sliding-window-maximum",
+   "title": "Sliding Window Maximum",
+   "topic": "Sliding Window",
+   "order": 219,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150",
+   "brute": "Take the max of every window: O(n * k).",
+   "key": "Monotonic decreasing deque of indexes; front is the max; drop indexes outside the window.",
+   "complexity": "O(n) time, O(k) space",
+   "points": [
+    "Deque stores indexes",
+    "Pop smaller values from the back before pushing",
+    "Pop the front if it left the window"
+   ]
+  },
+  {
+   "id": "c-binary-search",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-binary-search",
+   "title": "Binary Search",
+   "topic": "Binary Search",
+   "order": 320,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/binary-search/question?list=neetcode150",
+   "brute": "Linear scan: O(n).",
+   "key": "Halve the range with a fixed invariant; mid = l + (r - l) // 2.",
+   "complexity": "O(log n)",
+   "points": [
+    "Sorted input",
+    "Pick one loop invariant and stick to it",
+    "Watch off-by-one and infinite loops"
+   ]
+  },
+  {
+   "id": "c-search-2d-matrix",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-search-2d-matrix",
+   "title": "Search a 2D Matrix",
+   "topic": "Binary Search",
+   "order": 321,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
+   "brute": "Scan every cell: O(m * n).",
+   "key": "Treat the matrix as one sorted array: row = i // cols, col = i % cols.",
+   "complexity": "O(log(m * n))",
+   "points": [
+    "Flatten logically",
+    "Index maths: i // cols, i % cols",
+    "Or binary search the row then the column"
+   ]
+  },
+  {
+   "id": "c-eating-bananas",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-eating-bananas",
+   "title": "Koko Eating Bananas",
+   "topic": "Binary Search",
+   "order": 322,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/eating-bananas/question?list=neetcode150",
+   "brute": "Try every speed from 1 up: O(n * max).",
+   "key": "Binary search on the answer k; k works if sum(ceil(p / k)) <= h; find the smallest k that works.",
+   "complexity": "O(n log max)",
+   "points": [
+    "Search the answer space",
+    "Monotonic feasibility check",
+    "Smallest feasible k"
+   ]
+  },
+  {
+   "id": "c-find-minimum-in-rotated-sorted-array",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-find-minimum-in-rotated-sorted-array",
+   "title": "Find Minimum In Rotated Sorted Array",
+   "topic": "Binary Search",
+   "order": 323,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150",
+   "brute": "Linear scan: O(n).",
+   "key": "Compare mid with the right end; the minimum is in the unsorted half.",
+   "complexity": "O(log n)",
+   "points": [
+    "Compare mid with right",
+    "Shrink toward the unsorted half",
+    "Already sorted range: left is the minimum"
+   ]
+  },
+  {
+   "id": "c-find-target-in-rotated-sorted-array",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-find-target-in-rotated-sorted-array",
+   "title": "Search In Rotated Sorted Array",
+   "topic": "Binary Search",
+   "order": 324,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150",
+   "brute": "Linear scan: O(n).",
+   "key": "One half is always sorted; check whether the target lies in the sorted half, else go the other way.",
+   "complexity": "O(log n)",
+   "points": [
+    "Find the sorted half",
+    "Range check on that half",
+    "Otherwise search the other half"
+   ]
+  },
+  {
+   "id": "c-time-based-key-value-store",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-time-based-key-value-store",
+   "title": "Time Based Key Value Store",
+   "topic": "Binary Search",
+   "order": 325,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150",
+   "brute": "Scan all entries for the key.",
+   "key": "Per key keep (timestamp, value) in increasing order; binary search for the latest timestamp <= query.",
+   "complexity": "set O(1), get O(log n)",
+   "points": [
+    "Map key to a list",
+    "Timestamps arrive increasing",
+    "Binary search for the floor"
+   ]
+  },
+  {
+   "id": "c-median-of-two-sorted-arrays",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-median-of-two-sorted-arrays",
+   "title": "Median of Two Sorted Arrays",
+   "topic": "Binary Search",
+   "order": 326,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150",
+   "brute": "Merge both arrays: O(m + n).",
+   "key": "Binary search the partition on the smaller array so that max(left) <= min(right) and both sides hold half the elements.",
+   "complexity": "O(log(min(m, n)))",
+   "points": [
+    "Binary search on the smaller array",
+    "Partition both arrays",
+    "Check cross conditions on the borders"
+   ]
+  },
+  {
+   "id": "c-reverse-a-linked-list",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-reverse-a-linked-list",
+   "title": "Reverse Linked List",
+   "topic": "Linked List",
+   "order": 427,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150",
+   "brute": "Copy values to an array and rebuild: O(n) space.",
+   "key": "Iterate with prev, curr, next and flip curr.next = prev.",
+   "complexity": "O(n) time, O(1) space; recursive O(n) stack",
+   "points": [
+    "prev, curr, next",
+    "Flip the pointer before advancing",
+    "Return prev"
+   ]
+  },
+  {
+   "id": "c-merge-two-sorted-linked-lists",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-merge-two-sorted-linked-lists",
+   "title": "Merge Two Sorted Lists",
+   "topic": "Linked List",
+   "order": 428,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150",
+   "brute": "Collect all values and sort.",
+   "key": "Dummy head and a tail pointer; attach the smaller node each step; append the leftover list.",
+   "complexity": "O(m + n) time, O(1) space",
+   "points": [
+    "Dummy head",
+    "Compare heads, attach the smaller",
+    "Append the remaining list"
+   ]
+  },
+  {
+   "id": "c-linked-list-cycle-detection",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-linked-list-cycle-detection",
+   "title": "Linked List Cycle",
+   "topic": "Linked List",
+   "order": 429,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150",
+   "brute": "Store visited nodes in a set: O(n) space.",
+   "key": "Floyd: slow moves 1, fast moves 2; they meet if there is a cycle.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Two speeds",
+    "Meeting means a cycle",
+    "Fast reaching null means no cycle"
+   ]
+  },
+  {
+   "id": "c-reorder-linked-list",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-reorder-linked-list",
+   "title": "Reorder List",
+   "topic": "Linked List",
+   "order": 430,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+   "brute": "Copy nodes into an array and rebuild.",
+   "key": "Find the middle with slow/fast, reverse the second half, interleave the two halves.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Find the middle",
+    "Reverse the second half",
+    "Interleave"
+   ]
+  },
+  {
+   "id": "c-remove-node-from-end-of-linked-list",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-remove-node-from-end-of-linked-list",
+   "title": "Remove Nth Node From End of List",
+   "topic": "Linked List",
+   "order": 431,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150",
+   "brute": "Two passes: count the length, then remove.",
+   "key": "Dummy head; advance fast n steps, then move both until fast hits the end; slow.next is removed.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Dummy head handles removing the head",
+    "Gap of n between the pointers",
+    "Remove slow.next"
+   ]
+  },
+  {
+   "id": "c-copy-linked-list-with-random-pointer",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-copy-linked-list-with-random-pointer",
+   "title": "Copy List With Random Pointer",
+   "topic": "Linked List",
+   "order": 432,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
+   "brute": "Hard without a map.",
+   "key": "Map old node to new node over two passes, or interleave copies in place for O(1) space.",
+   "complexity": "O(n) time, O(n) or O(1) space",
+   "points": [
+    "Old to new map",
+    "First pass create, second pass link next and random",
+    "In-place interleave variant for O(1) space"
+   ]
+  },
+  {
+   "id": "c-add-two-numbers",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-add-two-numbers",
+   "title": "Add Two Numbers",
+   "topic": "Linked List",
+   "order": 433,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/add-two-numbers/question?list=neetcode150",
+   "brute": "Convert to integers: overflows for long lists.",
+   "key": "Walk both lists adding digits with a carry; continue while either list or the carry remains.",
+   "complexity": "O(max(m, n)) time",
+   "points": [
+    "Digit sum plus carry",
+    "Loop until both lists and the carry are done",
+    "Dummy head for the result"
+   ]
+  },
+  {
+   "id": "c-find-duplicate-integer",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-find-duplicate-integer",
+   "title": "Find The Duplicate Number",
+   "topic": "Linked List",
+   "order": 434,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150",
+   "brute": "Set (O(n) space) or sort (modifies the array).",
+   "key": "Treat values as next pointers; Floyd cycle detection; the cycle entry is the duplicate.",
+   "complexity": "O(n) time, O(1) space, array untouched",
+   "points": [
+    "Index to value is a next pointer",
+    "A cycle exists by the pigeonhole principle",
+    "Phase 2 finds the entry point"
+   ]
+  },
+  {
+   "id": "c-lru-cache",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-lru-cache",
+   "title": "LRU Cache",
+   "topic": "Linked List",
+   "order": 435,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/lru-cache/question?list=neetcode150",
+   "brute": "Keep a list and scan it: O(n) per operation.",
+   "key": "Hash map from key to node plus a doubly linked list ordered by recency; move to front on access, evict the tail.",
+   "complexity": "O(1) get and put",
+   "points": [
+    "Hash map plus doubly linked list",
+    "Move to the front on get and put",
+    "Evict the tail when over capacity",
+    "Dummy head and tail simplify edge cases"
+   ]
+  },
+  {
+   "id": "c-merge-k-sorted-linked-lists",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-merge-k-sorted-linked-lists",
+   "title": "Merge K Sorted Lists",
+   "topic": "Linked List",
+   "order": 436,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150",
+   "brute": "Collect everything and sort: O(N log N).",
+   "key": "Min-heap of the k current heads, pop the smallest, push its next; or merge pairs by divide and conquer.",
+   "complexity": "O(N log k)",
+   "points": [
+    "Heap of heads",
+    "Pop smallest, push its next",
+    "Divide and conquer is an alternative"
+   ]
+  },
+  {
+   "id": "c-reverse-nodes-in-k-group",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-reverse-nodes-in-k-group",
+   "title": "Reverse Nodes In K Group",
+   "topic": "Linked List",
+   "order": 437,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150",
+   "brute": "Copy to an array and reverse chunks.",
+   "key": "Reverse one group at a time in place, keeping the previous group tail and the next group head; leave a short tail untouched.",
+   "complexity": "O(n) time, O(1) space",
+   "points": [
+    "Check that k nodes exist first",
+    "Reverse the group in place",
+    "Reconnect the previous tail and the next head"
+   ]
+  },
+  {
+   "id": "c-validate-parentheses",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-validate-parentheses",
+   "title": "Valid Parentheses",
+   "topic": "Stack",
+   "order": 538,
+   "difficulty": "Easy",
+   "url": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150",
+   "brute": "Repeatedly remove matching pairs: O(n^2).",
+   "key": "Push openers; a closer must match the top; the stack must be empty at the end.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Stack of openers",
+    "Closer must match the top",
+    "Empty stack at the end"
+   ]
+  },
+  {
+   "id": "c-minimum-stack",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-minimum-stack",
+   "title": "Min Stack",
+   "topic": "Stack",
+   "order": 539,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/minimum-stack/question?list=neetcode150",
+   "brute": "Scan the stack for the minimum on each call: O(n).",
+   "key": "Store (value, current min) pairs, or keep a second stack of minima.",
+   "complexity": "O(1) per operation",
+   "points": [
+    "Each entry knows the min so far",
+    "Pop removes both",
+    "getMin is the top min"
+   ]
+  },
+  {
+   "id": "c-evaluate-reverse-polish-notation",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-evaluate-reverse-polish-notation",
+   "title": "Evaluate Reverse Polish Notation",
+   "topic": "Stack",
+   "order": 540,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150",
+   "brute": "Rebuild the expression with brackets.",
+   "key": "Push numbers; on an operator pop two (mind operand order), compute, push the result.",
+   "complexity": "O(n) time and space",
+   "points": [
+    "Stack of numbers",
+    "Second popped is the left operand",
+    "Division truncates toward zero"
+   ]
+  },
+  {
+   "id": "c-daily-temperatures",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-daily-temperatures",
+   "title": "Daily Temperatures",
+   "topic": "Stack",
+   "order": 541,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/daily-temperatures/question?list=neetcode150",
+   "brute": "For each day scan forward: O(n^2).",
+   "key": "Monotonic decreasing stack of indexes; a warmer day pops and fills the waiting days.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Stack of indexes",
+    "Pop while the new temperature is higher",
+    "Answer is the index difference"
+   ]
+  },
+  {
+   "id": "c-car-fleet",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-car-fleet",
+   "title": "Car Fleet",
+   "topic": "Stack",
+   "order": 542,
+   "difficulty": "Medium",
+   "url": "https://neetcode.io/problems/car-fleet/question?list=neetcode150",
+   "brute": "Simulate the cars moving.",
+   "key": "Sort by position from the closest to target; compute arrival times; a slower car ahead blocks the cars behind, so count a new fleet when a time is larger than the one on the stack.",
+   "complexity": "O(n log n)",
+   "points": [
+    "Sort by position descending",
+    "Time to target = (target - pos) / speed",
+    "New fleet when a car cannot catch the one ahead"
+   ]
+  },
+  {
+   "id": "c-largest-rectangle-in-histogram",
+   "track": "dsa",
+   "kind": "recall",
+   "problemId": "p-largest-rectangle-in-histogram",
+   "title": "Largest Rectangle In Histogram",
+   "topic": "Stack",
+   "order": 543,
+   "difficulty": "Hard",
+   "url": "https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150",
+   "brute": "Expand from every bar: O(n^2).",
+   "key": "Monotonic increasing stack of (start index, height); when a shorter bar arrives pop and compute areas.",
+   "complexity": "O(n) time, O(n) space",
+   "points": [
+    "Stack of (start, height)",
+    "Pop taller bars and compute their area",
+    "Flush the stack at the end"
+   ]
+  }
+ ],
+ "patterns": {
+  "Arrays & Hashing": {
+   "title": "Arrays and Hashing",
+   "text": "Core idea: trade memory for time. A hash map (or set) turns \"have I seen this?\" from O(n) into O(1) average.\nSay it: \"Brute force compares every pair, O(n^2). A hash map stores what I have seen, so one pass gives O(n) time, O(n) space.\"\n\n- **Contains Duplicate**: set of seen values; stop at the first repeat. Alternative: sort, O(n log n), O(1) extra space.\n- **Valid Anagram**: count characters (array of 26 or a map); compare counts. O(n). Unicode input -> use a map.\n- **Two Sum**: store value -> index; for each x look up target - x. One pass. Sorted input -> two pointers instead, O(1) space.\n- **Group Anagrams**: key = sorted string or 26-count tuple; map key -> list. O(n * k log k) or O(n * k).\n- **Top K Frequent**: count, then bucket by frequency (O(n)) or a min-heap of size k (O(n log k)). Use the heap when k is small and data streams in.\n- **Encode and Decode Strings**: length-prefix each string (\"4#abcd\"); delimiters alone break if the data contains them. Same idea as network framing.\n- **Product of Array Except Self**: prefix products pass, then suffix products pass; no division, O(1) extra space besides output. Division fails with zeros.\n- **Valid Sudoku**: three sets of sets (rows, cols, 3x3 boxes), box index = (r // 3, c // 3).\n- **Longest Consecutive Sequence**: put all in a set; only start counting at numbers where x - 1 is absent. O(n) because each number is visited once as part of a run.\n\nReal-world tie-in: dedup of events in a telemetry pipeline, grouping by key, frequency counts for usage analytics, framing messages over sockets."
+  },
+  "Two Pointers": {
+   "title": "Two Pointers",
+   "text": "Core idea: use order (sorted array, or symmetry) so two indexes move toward each other and never go back. O(n) time, O(1) space.\nSay it: \"Because the array is sorted, if the sum is too big I move the right pointer, too small the left. Each move discards a whole row of possibilities.\"\n\n- **Valid Palindrome**: pointers from both ends, skip non-alphanumeric, compare lowercase.\n- **Two Sum II (sorted)**: left/right; adjust by sum. O(1) space.\n- **3Sum**: sort, fix i, two-pointer on the rest, skip duplicates for i, left and right. O(n^2).\n- **Container With Most Water**: area = min(h[l], h[r]) * (r - l); always move the shorter side, because moving the taller one cannot increase the area.\n- **Trapping Rain Water**: water at i = min(maxLeft, maxRight) - h[i]. Two pointers track the running max on each side and process the smaller side. O(n), O(1). Also solvable with prefix/suffix max arrays or a stack."
+  },
+  "Sliding Window": {
+   "title": "Sliding Window",
+   "text": "Core idea: maintain a window [l, r] over a sequence, expand r, shrink l when a rule breaks. Each element enters and leaves once, O(n).\nSay it: \"I keep a window that is always valid. I grow on the right; when it breaks the constraint I shrink from the left.\"\nFixed size window: slide by one. Variable window: shrink while invalid.\n\n- **Best Time to Buy and Sell Stock**: track min price so far, best profit = price - min. One pass.\n- **Longest Substring Without Repeating**: map char -> last index; move l past the previous occurrence.\n- **Longest Repeating Character Replacement**: window valid if (length - maxFreq) <= k. maxFreq never needs to decrease for the answer to be correct (explain this, it is a common follow-up).\n- **Permutation in String**: fixed-size window of len(s1); compare counts (or keep a \"matches\" counter).\n- **Minimum Window Substring**: need-counts and have-counts; expand until valid, then shrink while still valid, record the smallest.\n- **Sliding Window Maximum**: monotonic decreasing deque of indexes; front is the max, drop indexes outside the window. O(n).\n\nReal-world tie-in: rate limiters (sliding window log/counter), metrics over the last N minutes, moving averages in dashboards."
+  },
+  "Binary Search": {
+   "title": "Binary Search",
+   "text": "Core idea: if you can answer \"is the answer on the left or right of mid?\", you can halve the search space. O(log n).\nTwo forms: search a value in sorted data; search the answer (find the smallest x where condition(x) is true). Pitfalls: off-by-one, infinite loops, overflow (mid = l + (r - l) // 2). Pick an invariant and stick to it (for example, answer always in [l, r]).\nSay it: \"The predicate is monotonic: false...false true...true. I am looking for the first true.\"\n\n- **Binary Search**: the basic template.\n- **Search a 2D Matrix**: treat as a flattened sorted array (row = i // cols, col = i % cols), or search row then column.\n- **Koko Eating Bananas**: search the answer. Speed k is feasible if sum(ceil(p / k)) <= h; find the smallest feasible k.\n- **Find Minimum in Rotated Sorted Array**: compare mid with the right end; the minimum is in the unsorted half.\n- **Search in Rotated Sorted Array**: one half is always sorted; check if the target lies in the sorted half, else go to the other.\n- **Time Based Key-Value Store**: per key, a list of (timestamp, value) in increasing order; binary search for the latest timestamp <= query. Real systems use this for versioned or time-series data.\n- **Median of Two Sorted Arrays**: binary search on the partition of the smaller array so left halves hold half the elements and max(left) <= min(right). O(log(min(m, n))). Hard; be able to explain the partition idea, not memorise the code."
+  },
+  "Stack": {
+   "title": "Stack",
+   "text": "Core idea: last in, first out fits anything nested or \"most recent unresolved item\". Monotonic stack: keep the stack sorted so you can find the next greater/smaller element in O(n).\nSay it: \"I keep unresolved items on the stack; when a new item resolves them, I pop and answer for each.\"\n\n- **Valid Parentheses**: push openers; on a closer, the top must match. Stack must be empty at the end.\n- **Min Stack**: store (value, current min) pairs, or a second stack of minima. O(1) per op.\n- **Evaluate Reverse Polish Notation**: push numbers; on an operator pop two (mind operand order for - and /) and push the result. Truncate division toward zero.\n- **Daily Temperatures**: monotonic decreasing stack of indexes; on a warmer day pop and fill the waiting days.\n- **Car Fleet**: sort by position descending, compute time to reach the target; a car that takes longer than the one ahead forms a new fleet; the stack holds fleet times.\n- **Largest Rectangle in Histogram**: monotonic increasing stack of (start index, height); when a shorter bar arrives, pop and compute the area for popped bars. O(n).\n\nReal-world tie-in: parsers, expression evaluation, undo history, call stacks, DFS made iterative."
+  },
+  "Linked List": {
+   "title": "Linked List",
+   "text": "Core idea: pointer manipulation. Use a dummy head to avoid special-casing the head, and fast/slow pointers for cycles and midpoints.\nSay it: \"I draw the pointers before and after one step, then handle the head and the tail separately.\"\n\n- **Reverse Linked List**: prev, curr, next; flip curr.next = prev, then advance. O(n), O(1). Recursive version uses O(n) stack.\n- **Merge Two Sorted Lists**: dummy head, tail pointer, pick the smaller node each step, append the leftover.\n- **Linked List Cycle**: Floyd's slow/fast pointers; if they meet there is a cycle. O(1) space (a set would be O(n)).\n- **Reorder List**: find the middle (slow/fast), reverse the second half, interleave the two halves.\n- **Remove Nth Node From End**: dummy head; move fast n steps ahead, then move both until fast reaches the end; slow.next is removed.\n- **Copy List With Random Pointer**: map old node -> new node (two passes), or interleave copies in place for O(1) space.\n- **Add Two Numbers**: digit by digit with carry on reversed digit lists; continue while either list or carry remains.\n- **Find the Duplicate Number**: treat values as next pointers (array of n + 1 with values 1..n); Floyd's cycle detection finds the cycle entry = the duplicate. O(n), O(1), does not modify the array. Why a cycle must exist: pigeonhole.\n\nNot solved yet (do these first): LRU Cache (hash map + doubly linked list, O(1) get and put; very common and a system design building block), Merge K Sorted Lists (min-heap of heads, O(N log k), or divide and conquer), Reverse Nodes in K-Group (reverse a segment at a time, keep pointers to the group's previous and next node)."
+  }
+ }
+}

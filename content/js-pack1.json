@@ -1,0 +1,346 @@
+{
+ "version": 1,
+ "cards": [
+  {
+   "id": "j-closures",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "Closures",
+   "prompt": "What is a closure, and where do you use one in real code?",
+   "answer": "A closure is a function together with the variables of the scope where it was created. The function keeps a live reference to those variables after the outer function has returned. Uses: private state, function factories, callbacks that remember context, memoization. Pitfall: stale closures (for example a React effect that captured an old value).",
+   "points": [
+    "Function plus its lexical scope",
+    "Keeps a reference to variables, not a copy",
+    "Uses: private state, factories, callbacks, memoization",
+    "Pitfall: stale closures, var in loops"
+   ],
+   "order": 0
+  },
+  {
+   "id": "j-this",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "this binding",
+   "prompt": "How is `this` decided in JavaScript?",
+   "answer": "`this` is set by how a function is called, not where it is written. Default call: undefined in strict mode (global otherwise). Method call obj.fn(): obj. call/apply/bind: explicit value. new: the new object. Arrow functions have no own `this`; they use the surrounding one. A method passed as a callback loses its object.",
+   "points": [
+    "Decided at the call site",
+    "Implicit (obj.fn), explicit (call/apply/bind), new, default",
+    "Arrow functions take this lexically",
+    "Passing a method as a callback loses this"
+   ],
+   "order": 1
+  },
+  {
+   "id": "j-prototypes",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "Prototypes and classes",
+   "prompt": "What is the prototype chain, and what does `class` add?",
+   "answer": "Every object has an internal [[Prototype]] link. Property lookup walks the chain until found or null. Methods put on a prototype are shared by all instances. `class` is syntax over this mechanism: extends links the prototypes, super calls the parent. Use Object.hasOwn to separate own properties from inherited ones.",
+   "points": [
+    "[[Prototype]] link and lookup chain",
+    "Shared methods live on the prototype",
+    "class is sugar over prototypes",
+    "Own vs inherited properties"
+   ],
+   "order": 2
+  },
+  {
+   "id": "j-hoisting",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "Hoisting and TDZ",
+   "prompt": "What is hoisting, and what is the temporal dead zone?",
+   "answer": "Declarations are processed before code runs. var is hoisted and initialised to undefined. Function declarations are hoisted with their body. let and const are hoisted but cannot be accessed before the declaration line: the span from scope start to that line is the temporal dead zone and throws ReferenceError. Function expressions and arrow functions are only as hoisted as the variable that holds them.",
+   "points": [
+    "var: undefined before assignment",
+    "Function declarations: fully hoisted",
+    "let/const: TDZ, ReferenceError",
+    "Expressions are not hoisted as functions"
+   ],
+   "order": 3
+  },
+  {
+   "id": "j-equality",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "== vs ===",
+   "prompt": "When would you use == instead of ===?",
+   "answer": "=== compares without coercion. == coerces types first, with surprising rules (\"1\" == 1, null == undefined, [] == false). Default to ===. One accepted use of == is `x == null` to check null or undefined together. NaN is not equal to itself: use Number.isNaN or Object.is.",
+   "points": [
+    "=== has no coercion",
+    "== coerces with surprising rules",
+    "x == null checks null and undefined",
+    "NaN !== NaN: Number.isNaN, Object.is"
+   ],
+   "order": 4
+  },
+  {
+   "id": "j-scoping",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "var, let and const",
+   "prompt": "How do var, let and const differ?",
+   "answer": "var is function-scoped and hoisted with undefined; let and const are block-scoped with a TDZ. const prevents rebinding, not mutation of the object. In loops, let creates a fresh binding per iteration, which fixes the classic closure-in-a-loop bug that var causes. Top-level var becomes a property of the global object.",
+   "points": [
+    "var function scope, let/const block scope",
+    "const blocks rebinding, not mutation",
+    "let gives a per-iteration binding in loops"
+   ],
+   "order": 5
+  },
+  {
+   "id": "j-copying",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "Shallow vs deep copy",
+   "prompt": "What does spread copy, and how do you deep copy?",
+   "answer": "Spread and Object.assign copy one level: nested objects are shared. structuredClone makes a deep copy (handles Map, Set, Date, cycles) but not functions or DOM nodes. JSON.parse(JSON.stringify(x)) drops undefined, functions and symbols and turns Dates into strings. Libraries or custom recursion are used when needed; handle cycles with a WeakMap.",
+   "points": [
+    "Spread is shallow, nested references are shared",
+    "structuredClone: deep, but no functions",
+    "JSON round trip is lossy",
+    "Cycles need a WeakMap"
+   ],
+   "order": 6
+  },
+  {
+   "id": "j-immutability",
+   "track": "js",
+   "kind": "explain",
+   "group": "Language core",
+   "title": "Immutability",
+   "prompt": "Why prefer immutable updates, and how do you do them?",
+   "answer": "Immutable updates make change detection cheap (compare references, as React does) and code easier to reason about. Use spread, map/filter, toSorted, with, toSpliced. Object.freeze is shallow. Copying large structures costs, so use structural sharing (for example Immer) when it matters.",
+   "points": [
+    "Reference comparison detects change",
+    "Spread, map/filter, toSorted",
+    "Object.freeze is shallow",
+    "Cost: copying, mitigated by structural sharing"
+   ],
+   "order": 7
+  },
+  {
+   "id": "j-event-loop",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "The event loop",
+   "prompt": "Explain the event loop.",
+   "answer": "JavaScript runs one call stack. Async work (timers, network, events) is handled by the host, and when it finishes its callback is queued. When the stack is empty, the loop first drains all microtasks (promise callbacks, queueMicrotask), then takes the next macrotask (timer, I/O, UI event). The browser may render between tasks. A long synchronous task blocks everything, including rendering.",
+   "points": [
+    "Single call stack",
+    "Callback queues fed by the host",
+    "Microtasks drain before the next macrotask",
+    "Long tasks block rendering"
+   ],
+   "order": 8
+  },
+  {
+   "id": "j-micro-macro",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "Microtasks vs macrotasks",
+   "prompt": "What is the order of: console.log(1); setTimeout(()=>console.log(2)); Promise.resolve().then(()=>console.log(3)); console.log(4)?",
+   "answer": "Output: 1, 4, 3, 2. The synchronous code runs first (1, 4). Then the microtask queue is drained (3). Then the timer macrotask runs (2). Microtasks: promises, queueMicrotask, MutationObserver. Macrotasks: setTimeout, setInterval, I/O, UI events. Endless microtasks can starve rendering and timers.",
+   "points": [
+    "Sync code first",
+    "All microtasks before the next macrotask",
+    "Promises are microtasks, timers are macrotasks",
+    "Microtask loops can starve the UI"
+   ],
+   "order": 9
+  },
+  {
+   "id": "j-promises",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "Promises",
+   "prompt": "How do promises behave, and how does chaining work?",
+   "answer": "A promise is pending, then fulfilled or rejected, and never changes after that. then() returns a new promise: returning a value fulfils it, returning a promise adopts it, throwing rejects it. A rejection skips to the next catch. finally runs either way. An unhandled rejection is an error you should not leave.",
+   "points": [
+    "Three states, settles once",
+    "then returns a new promise",
+    "Rejections propagate to catch",
+    "finally runs in both cases"
+   ],
+   "order": 10
+  },
+  {
+   "id": "j-async-await",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "async/await errors and parallelism",
+   "prompt": "How do you handle errors with async/await, and how do you run things in parallel?",
+   "answer": "An async function always returns a promise; a throw becomes a rejection. Use try/catch around await. Awaiting in a loop runs sequentially; to run in parallel start all promises first and await Promise.all. Missing await creates a floating promise whose error is lost. Use return await inside try/catch if you want to catch it there.",
+   "points": [
+    "Throw becomes rejection",
+    "try/catch around await",
+    "Sequential loop vs Promise.all",
+    "Floating promises lose errors"
+   ],
+   "order": 11
+  },
+  {
+   "id": "j-combinators",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "Promise.all, allSettled, race, any",
+   "prompt": "What is the difference between Promise.all, allSettled, race and any?",
+   "answer": "all: resolves with all values, rejects at the first rejection. allSettled: always resolves with every outcome. race: settles like the first promise to settle. any: resolves with the first fulfilment, rejects with AggregateError if all reject. Pick by the failure behaviour you need.",
+   "points": [
+    "all: fail fast",
+    "allSettled: every outcome",
+    "race: first to settle",
+    "any: first success, AggregateError"
+   ],
+   "order": 12
+  },
+  {
+   "id": "j-abort",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "Cancellation",
+   "prompt": "How do you cancel an async operation?",
+   "answer": "Promises cannot be cancelled. Pass an AbortSignal (from AbortController) to fetch and to your own code; abort() rejects with AbortError. In React effects abort in the cleanup to avoid stale responses overwriting newer state. AbortSignal.timeout(ms) gives timeouts.",
+   "points": [
+    "AbortController and signal",
+    "fetch rejects with AbortError",
+    "Abort in effect cleanup",
+    "AbortSignal.timeout for timeouts"
+   ],
+   "order": 13
+  },
+  {
+   "id": "j-debounce-throttle",
+   "track": "js",
+   "kind": "explain",
+   "group": "Async",
+   "title": "Debounce vs throttle",
+   "prompt": "When do you use debounce and when throttle?",
+   "answer": "Debounce waits until calls stop for a given delay, then runs once: search-as-you-type, resize end. Throttle runs at most once per interval: scroll and mousemove handlers. Leading and trailing options choose whether the first or last call fires. Cancel pending calls on unmount.",
+   "points": [
+    "Debounce: after quiet period",
+    "Throttle: at most once per interval",
+    "Leading/trailing options",
+    "Cancel on unmount"
+   ],
+   "order": 14
+  },
+  {
+   "id": "jw-debounce",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write debounce",
+   "prompt": "Write debounce(fn, delay). It returns a function that runs fn only after delay ms without new calls, with the latest arguments and this.",
+   "answer": "function debounce(fn, delay) {\n  let t;\n  return function (...args) {\n    clearTimeout(t);\n    t = setTimeout(() => fn.apply(this, args), delay);\n  };\n}",
+   "points": [
+    "Keeps the timer id in a closure",
+    "Clears the previous timer on every call",
+    "Preserves this and the latest arguments",
+    "Bonus: cancel() and leading option"
+   ],
+   "order": 115
+  },
+  {
+   "id": "jw-throttle",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write throttle",
+   "prompt": "Write throttle(fn, interval). It runs fn at most once per interval, using the first call and a trailing call with the latest arguments.",
+   "answer": "function throttle(fn, interval) {\n  let last = 0, timer = null, lastArgs;\n  return function (...args) {\n    const now = Date.now();\n    lastArgs = args;\n    const run = () => { last = Date.now(); timer = null; fn.apply(this, lastArgs); };\n    if (now - last >= interval) run();\n    else if (!timer) timer = setTimeout(run, interval - (now - last));\n  };\n}",
+   "points": [
+    "Tracks the last run time",
+    "Runs immediately if the interval has passed",
+    "Schedules one trailing call with the latest arguments",
+    "Does not stack timers"
+   ],
+   "order": 116
+  },
+  {
+   "id": "jw-promise-all",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write Promise.all",
+   "prompt": "Implement promiseAll(iterable) with the same behaviour as Promise.all.",
+   "answer": "function promiseAll(items) {\n  return new Promise((resolve, reject) => {\n    const arr = Array.from(items);\n    const out = new Array(arr.length);\n    let left = arr.length;\n    if (left === 0) return resolve(out);\n    arr.forEach((p, i) => {\n      Promise.resolve(p).then((v) => {\n        out[i] = v;\n        if (--left === 0) resolve(out);\n      }, reject);\n    });\n  });\n}",
+   "points": [
+    "Keeps result order by index",
+    "Wraps values with Promise.resolve",
+    "Handles empty input",
+    "Rejects at the first rejection"
+   ],
+   "order": 117
+  },
+  {
+   "id": "jw-deep-clone",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write deep clone",
+   "prompt": "Write deepClone(value) that handles objects, arrays, Date, Map, Set and circular references.",
+   "answer": "function deepClone(v, seen = new WeakMap()) {\n  if (v === null || typeof v !== \"object\") return v;\n  if (seen.has(v)) return seen.get(v);\n  if (v instanceof Date) return new Date(v);\n  if (v instanceof Map) { const m = new Map(); seen.set(v, m); v.forEach((x, k) => m.set(deepClone(k, seen), deepClone(x, seen))); return m; }\n  if (v instanceof Set) { const s = new Set(); seen.set(v, s); v.forEach((x) => s.add(deepClone(x, seen))); return s; }\n  const out = Array.isArray(v) ? [] : Object.create(Object.getPrototypeOf(v));\n  seen.set(v, out);\n  for (const k of Reflect.ownKeys(v)) out[k] = deepClone(v[k], seen);\n  return out;\n}",
+   "points": [
+    "Primitives returned as is",
+    "WeakMap for circular references",
+    "Special cases for Date, Map, Set",
+    "Copies arrays and plain objects recursively"
+   ],
+   "order": 118
+  },
+  {
+   "id": "jw-bind",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write bind",
+   "prompt": "Implement Function.prototype.myBind(thisArg, ...preset) that supports partial application.",
+   "answer": "Function.prototype.myBind = function (ctx, ...preset) {\n  const fn = this;\n  return function (...args) {\n    return fn.apply(ctx, [...preset, ...args]);\n  };\n};",
+   "points": [
+    "Returns a new function",
+    "Fixes this with apply",
+    "Merges preset and later arguments",
+    "Bonus: works with new"
+   ],
+   "order": 119
+  },
+  {
+   "id": "jw-event-emitter",
+   "track": "js",
+   "kind": "jswrite",
+   "codeOnly": true,
+   "group": "Write from scratch",
+   "title": "Write an EventEmitter",
+   "prompt": "Implement a small EventEmitter with on, off, once and emit.",
+   "answer": "class Emitter {\n  constructor() { this.h = new Map(); }\n  on(e, f) { (this.h.get(e) || this.h.set(e, new Set()).get(e)).add(f); return () => this.off(e, f); }\n  off(e, f) { this.h.get(e)?.delete(f); }\n  once(e, f) { const w = (...a) => { this.off(e, w); f(...a); }; return this.on(e, w); }\n  emit(e, ...a) { [...(this.h.get(e) || [])].forEach((f) => f(...a)); }\n}",
+   "points": [
+    "Map of event to set of handlers",
+    "on returns an unsubscribe",
+    "once removes itself before calling",
+    "emit iterates a copy so handlers can unsubscribe"
+   ],
+   "order": 120
+  }
+ ]
+}
